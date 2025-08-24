@@ -103,9 +103,9 @@ export function findActualExecutable(
     // NB: When you write something like `surf-client ... -- surf-build` on Windows,
     // a shell would normally convert that to surf-build.cmd, but since it's passed
     // in as an argument, it doesn't happen
-    const possibleExts = [".exe", ".bat", ".cmd", ".ps1"];
+    const possibleExts = ["exe", "bat", "cmd", "ps1"];
     for (const ext of possibleExts) {
-      const possibleFullPath = runDownPath(`${exe}${ext}`);
+      const possibleFullPath = runDownPath(`${exe}.${ext}`);
 
       if (sfs.existsSync(possibleFullPath)) {
         return findActualExecutable(possibleFullPath, args);
