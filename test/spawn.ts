@@ -27,7 +27,7 @@ describe("The spawnPromise method", function () {
     expect(result[1].match(uuidRegex)).to.not.be.ok;
   });
 
-  it("should retur nthe exit code", async function () {
+  it("should return the exit code", async function () {
     // NB: Since we get run via npm run test, we know that npm bins are in our
     // PATH.
     try {
@@ -87,7 +87,7 @@ function wrapSplitObservableInPromise(
 
 describe("The spawn method", function () {
   it("should return a disposable subscription", async function () {
-    // this only check the unsubscribe goes w/o error, not that the spawned process is killed
+    // this only checks the unsubscribe goes w/o error, not that the spawned process is killed
     // (difficult to do that, maybe iterate through child processes and check ?)
     spawn("sleep", ["2"]).subscribe().unsubscribe();
   });

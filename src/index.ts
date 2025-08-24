@@ -40,7 +40,7 @@ function statSyncNoException(file: string): sfs.Stats | null {
  */
 function runDownPath(exe: string): string {
   // NB: Windows won't search PATH looking for executables in spawn like
-  // Posix does
+  // POSIX does
 
   // Files with any directory path don't get this applied
   if (exe.match(/[\\/]/)) {
@@ -50,7 +50,7 @@ function runDownPath(exe: string): string {
 
   const target = path.join(".", exe);
   if (statSyncNoException(target)) {
-    d(`Found executable in currect directory: ${target}`);
+    d(`Found executable in current directory: ${target}`);
 
     // XXX: Some very Odd programs decide to use args[0] as a parameter
     // to determine what to do, and also symlink themselves, so we can't
