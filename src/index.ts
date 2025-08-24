@@ -48,7 +48,6 @@ function runDownPath(exe: string): string {
     return exe;
   }
 
-  const target = path.join(".", exe);
   if (statSyncNoException(target)) {
     d(`Found executable in current directory: ${target}`);
 
