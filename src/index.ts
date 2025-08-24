@@ -48,13 +48,14 @@ function runDownPath(exe: string): string {
     return exe;
   }
 
-  if (statSyncNoException(target)) {
-    d(`Found executable in current directory: ${target}`);
+  // NB: Windows PowerShell and CMD.exe check current dir before PATH
+  if (isWindows && statSyncNoException(exe)) {
+    d(`Found executable in current directory: ${exe}`);
 
     // XXX: Some very Odd programs decide to use args[0] as a parameter
     // to determine what to do, and also symlink themselves, so we can't
     // use realpathSync here like we used to
-    return target;
+    return exe;
   }
 
   const haystack = process.env.PATH!.split(isWindows ? ";" : ":");
