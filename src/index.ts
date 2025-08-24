@@ -95,7 +95,7 @@ export function findActualExecutable(
   args: string[];
 } {
   // POSIX can just execute scripts directly, no need for silly goosery
-  if (process.platform !== "win32") {
+  if (!isWindows) {
     return { cmd: runDownPath(exe), args: args };
   }
 
